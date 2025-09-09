@@ -1,0 +1,1534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganga-Vani: The Voice of Ganga</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Gilda+Display&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #0066cc;
+            --secondary: #00a8cc;
+            --accent: #00ccbb;
+            --dark: #004680;
+            --light: #e6f2ff;
+            --danger: #ff4757;
+            --warning: #ff9f43;
+            --success: #2ed573;
+            --text: #333;
+            --text-light: #777;
+            --white: #ffffff;
+            --nutrient: #9b59b6;
+            --turbidity: #34495e;
+            --heavy-metal: #7f8c8d;
+            --card-shadow: 0 8px 16px rgba(0, 102, 204, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background: linear-gradient(135deg, #f5f9ff 0%, #e1ebf7 100%);
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light);
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+        
+        .logo-text {
+            font-family: 'Gilda Display', serif;
+            font-size: 2rem;
+            color: var(--dark);
+        }
+        
+        .tagline {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-left: 10px;
+            font-style: italic;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 102, 204, 0.2);
+        }
+        
+        .dashboard-title {
+            margin-bottom: 30px;
+        }
+        
+        .dashboard-title h1 {
+            font-size: 2.2rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-title p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 800px;
+        }
+        
+        .welcome-message {
+            background: linear-gradient(135deg, var(--light) 0%, #d4e5f7 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .welcome-avatar {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .alert-banner {
+            background: linear-gradient(90deg, var(--warning) 0%, var(--danger) 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 71, 87, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 71, 87, 0); }
+        }
+        
+        .alert-content {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .alert-icon {
+            font-size: 1.5rem;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 30px;
+        }
+        
+        .sidebar {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }
+        
+        .location-selector {
+            margin-bottom: 30px;
+        }
+        
+        .location-selector h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-search {
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .location-search input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border-radius: 8px;
+            border: 1px solid var(--light);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .location-search i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-light);
+        }
+        
+        .location-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .location-list li {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .location-list li:hover {
+            background: var(--light);
+        }
+        
+        .location-list li.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .location-details {
+            font-size: 0.8rem;
+            color: var(--text-light);
+            margin-top: 3px;
+        }
+        
+        .active .location-details {
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .location-icon {
+            font-size: 1.1rem;
+        }
+        
+        .parameter-selector h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .parameter-list {
+            list-style: none;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+        
+        .parameter-list li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .parameter-list li:hover {
+            background: var(--light);
+        }
+        
+        .parameter-list li.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .parameter-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+        
+        .dashboard-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        .map-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            height: 400px;
+        }
+        
+        .map-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .map-title {
+            font-size: 1.2rem;
+            color: var(--dark);
+        }
+        
+        .map-placeholder {
+            background: linear-gradient(135deg, var(--light) 0%, #c9ddf0 100%);
+            height: 100%;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            font-weight: 500;
+            flex-direction: column;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .map-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .data-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+        
+        .data-card {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: var(--card-shadow);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.3s;
+        }
+        
+        .data-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .data-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .data-card-title {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .data-card-value {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .data-card-desc {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+        
+        .data-card-change {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+        
+        .positive {
+            color: var(--success);
+        }
+        
+        .negative {
+            color: var(--danger);
+        }
+        
+        .chart-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .chart-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+        }
+        
+        .chart-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .chart-actions button {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--light);
+            background: transparent;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .chart-actions button.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .chart-wrapper {
+            height: 300px;
+            position: relative;
+        }
+        
+        .human-message {
+            background: var(--light);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .human-message i {
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+        
+        /* New sections */
+        .safety-container {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+        }
+        
+        .safety-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--light);
+        }
+        
+        .safety-header i {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .safety-cards {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .safety-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .safety-card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .safety-card-header i {
+            font-size: 1.5rem;
+        }
+        
+        .safety-card.human i {
+            color: var(--primary);
+        }
+        
+        .safety-card.marine i {
+            color: var(--success);
+        }
+        
+        .safety-card.overall i {
+            color: var(--warning);
+        }
+        
+        .safety-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.7);
+            width: fit-content;
+            font-weight: 500;
+        }
+        
+        .status-safe {
+            color: var(--success);
+            background: rgba(46, 213, 115, 0.2);
+        }
+        
+        .status-warning {
+            color: var(--warning);
+            background: rgba(255, 159, 67, 0.2);
+        }
+        
+        .status-danger {
+            color: var(--danger);
+            background: rgba(255, 71, 87, 0.2);
+        }
+        
+        .health-risks {
+            margin-top: 30px;
+        }
+        
+        .risk-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            background: var(--light);
+        }
+        
+        .risk-icon {
+            font-size: 1.5rem;
+            color: var(--danger);
+            flex-shrink: 0;
+        }
+        
+        .prevention-section {
+            background: var(--white);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--card-shadow);
+            margin-top: 30px;
+        }
+        
+        .prevention-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .prevention-card {
+            background: var(--light);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 15px;
+        }
+        
+        .prevention-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            border-top: 2px solid var(--light);
+        }
+        
+        .city-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .city-tab {
+            padding: 8px 15px;
+            border-radius: 20px;
+            background: var(--white);
+            border: 1px solid var(--light);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .city-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        @media (max-width: 1200px) {
+            .data-cards, .safety-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .prevention-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 900px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .sidebar {
+                position: relative;
+                top: 0;
+                max-height: none;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .data-cards, .safety-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .user-actions {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-water"></i></div>
+                <div>
+                    <div class="logo-text">Ganga-Vani</div>
+                    <div class="tagline">The Voice of Our River</div>
+                </div>
+            </div>
+            
+            <nav class="nav-links">
+                <a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Forecast</a>
+                <a href="#"><i class="fas fa-bell"></i> Alerts</a>
+                <a href="#"><i class="fas fa-map-marked-alt"></i> Map</a>
+                <a href="#"><i class="fas fa-history"></i> History</a>
+            </nav>
+            
+            <div class="user-actions">
+                <button class="btn btn-outline"><i class="fas fa-bell"></i> Alerts</button>
+                <button class="btn btn-primary"><i class="fas fa-download"></i> Export</button>
+            </div>
+        </header>
+        
+        <div class="welcome-message">
+            <div class="welcome-avatar">
+                <i class="fas fa-user"></i>
+            </div>
+            <div>
+                <h3>Hello, Friend of Ganga!</h3>
+                <p>Here's today's water quality update for our beloved river. The current conditions are generally safe for activities like walking along the banks and sightseeing.</p>
+            </div>
+        </div>
+        
+        <div class="dashboard-title">
+            <h1>Ganga River Health Dashboard</h1>
+            <p>Monitoring the well-being of our national river. Today's data helps us make better decisions for a cleaner tomorrow.</p>
+        </div>
+        
+        <div class="alert-banner">
+            <div class="alert-content">
+                <div class="alert-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                <div>
+                    <strong>Heads up: Higher bacteria levels detected</strong> in Varanasi. We recommend avoiding bathing in Assi Ghat today.
+                </div>
+            </div>
+            <div class="alert-actions">
+                <button style="background: transparent; border: 1px solid white; color: white; padding: 5px 10px; border-radius: 20px; cursor: pointer;">
+                    Learn More
+                </button>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="location-selector">
+                    <h3><i class="fas fa-map-marker-alt"></i> Select Location</h3>
+                    
+                    <div class="location-search">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search ghats...">
+                    </div>
+                    
+                    <div class="city-tabs">
+                        <div class="city-tab active" data-city="all">All</div>
+                        <div class="city-tab" data-city="haridwar">Haridwar</div>
+                        <div class="city-tab" data-city="kanpur">Kanpur</div>
+                        <div class="city-tab" data-city="prayagraj">Prayagraj</div>
+                        <div class="city-tab" data-city="varanasi">Varanasi</div>
+                    </div>
+                    
+                    <ul class="location-list">
+                        <li class="active" data-city="haridwar">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Har Ki Pauri</div>
+                                <div class="location-details">Haridwar • Main ritual bathing ghat</div>
+                            </div>
+                        </li>
+                        <li data-city="haridwar">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Gauri Kund</div>
+                                <div class="location-details">Haridwar • Near Chandi Devi Temple</div>
+                            </div>
+                        </li>
+                        <li data-city="kanpur">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Jajmau Ghat</div>
+                                <div class="location-details">Kanpur • Downstream of industrial area</div>
+                            </div>
+                        </li>
+                        <li data-city="kanpur">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Bithoor Ghat</div>
+                                <div class="location-details">Kanpur • Historical and religious site</div>
+                            </div>
+                        </li>
+                        <li data-city="prayagraj">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Sangam Ghat</div>
+                                <div class="location-details">Prayagraj • Confluence of Ganga, Yamuna, Saraswati</div>
+                            </div>
+                        </li>
+                        <li data-city="prayagraj">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Daraganj Ghat</div>
+                                <div class="location-details">Prayagraj • Near Allahabad Fort</div>
+                            </div>
+                        </li>
+                        <li data-city="varanasi">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Assi Ghat</div>
+                                <div class="location-details">Varanasi • Southernmost main ghat</div>
+                            </div>
+                        </li>
+                        <li data-city="varanasi">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Dashashwamedh Ghat</div>
+                                <div class="location-details">Varanasi • Main ghat for Ganga Aarti</div>
+                            </div>
+                        </li>
+                        <li data-city="varanasi">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Manikarnika Ghat</div>
+                                <div class="location-details">Varanasi • Primary cremation ghat</div>
+                            </div>
+                        </li>
+                        <li data-city="varanasi">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Man Mandir Ghat</div>
+                                <div class="location-details">Varanasi • Observatory and palace</div>
+                            </div>
+                        </li>
+                        <li data-city="varanasi">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Scindia Ghat</div>
+                                <div class="location-details">Varanasi • With partially submerged Shiva temple</div>
+                            </div>
+                        </li>
+                        <li data-city="patna">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Gandhi Ghat</div>
+                                <div class="location-details">Patna • Memorial to Mahatma Gandhi</div>
+                            </div>
+                        </li>
+                        <li data-city="kolkata">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Babughat</div>
+                                <div class="location-details">Kolkata • Major ferry terminal</div>
+                            </div>
+                        </li>
+                        <li data-city="kolkata">
+                            <i class="fas fa-water location-icon"></i> 
+                            <div>
+                                <div>Prinsep Ghat</div>
+                                <div class="location-details">Kolkata • Colonial-era monument</div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div class="parameter-selector">
+                    <h3><i class="fas fa-vial"></i> Water Quality Indicators</h3>
+                    <ul class="parameter-list">
+                        <li class="active">
+                            <div class="parameter-color" style="background: var(--primary);"></div>
+                            <span>Oxygen Levels (DO)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--danger);"></div>
+                            <span>Organic Pollution (BOD)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--warning);"></div>
+                            <span>Bacteria (Coliform)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--secondary);"></div>
+                            <span>Nitrates (NO₃)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--accent);"></div>
+                            <span>Ammonia (NH₃)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--success);"></div>
+                            <span>Balance (pH)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--nutrient);"></div>
+                            <span>Phosphates (PO₄)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--turbidity);"></div>
+                            <span>Turbidity (NTU)</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: var(--heavy-metal);"></div>
+                            <span>Heavy Metals</span>
+                        </li>
+                        <!-- New water quality indicators -->
+                        <li>
+                            <div class="parameter-color" style="background: #27ae60;"></div>
+                            <span>Chlorophyll-a</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: #8e44ad;"></div>
+                            <span>Total Suspended Solids</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: #f39c12;"></div>
+                            <span>Chemical Oxygen Demand</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: #16a085;"></div>
+                            <span>Conductivity</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: #d35400;"></div>
+                            <span>Total Dissolved Solids</span>
+                        </li>
+                        <li>
+                            <div class="parameter-color" style="background: #c0392b;"></div>
+                            <span>Oil and Grease</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="dashboard-content">
+                <div class="map-container">
+                    <div class="map-header">
+                        <div class="map-title">Ganga River Health Map</div>
+                        <div class="chart-actions">
+                            <button class="active">Now</button>
+                            <button>Today</button>
+                            <button>Week</button>
+                        </div>
+                    </div>
+                    <div class="map-placeholder">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Interactive River Health Map</h3>
+                        <p>View water quality along the entire length of Ganga</p>
+                    </div>
+                </div>
+                
+                <div class="data-cards">
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">OXYGEN LEVELS (DO)</div>
+                            <div class="data-card-icon"><i class="fas fa-lungs" style="color: var(--primary);"></i></div>
+                        </div>
+                        <div class="data-card-value">6.8 mg/L</div>
+                        <div class="data-card-desc">Good for aquatic life</div>
+                        <div class="data-card-change positive">
+                            <i class="fas fa-arrow-up"></i> 0.2 mg/L better than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">ORGANIC POLLUTION (BOD)</div>
+                            <div class="data-card-icon"><i class="fas fa-recycle" style="color: var(--danger);"></i></div>
+                        </div>
+                        <div class="data-card-value">3.2 mg/L</div>
+                        <div class="data-card-desc">Moderate level</div>
+                        <div class="data-card-change negative">
+                            <i class="fas fa-arrow-up"></i> 0.4 mg/L higher than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">BACTERIA LEVELS</div>
+                            <div class="data-card-icon"><i class="fas fa-bacteria" style="color: var(--warning);"></i></div>
+                        </div>
+                        <div class="data-card-value">1200 MPN/100mL</div>
+                        <div class="data-card-desc">Caution advised</div>
+                        <div class="data-card-change negative">
+                            <i class="fas fa-arrow-up"></i> 200 units higher than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">NITRATE LEVELS</div>
+                            <div class="data-card-icon"><i class="fas fa-vial" style="color: var(--secondary);"></i></div>
+                        </div>
+                        <div class="data-card-value">0.8 mg/L</div>
+                        <div class="data-card-desc">Within safe limits</div>
+                        <div class="data-card-change positive">
+                            <i class="fas fa-arrow-down"></i> 0.1 mg/L lower than yesterday
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">Nutrient Levels in Har Ki Pauri - Last 10 Days</div>
+                        <div class="chart-actions">
+                            <button class="active">Week</button>
+                            <button>Month</button>
+                            <button>Season</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="qualityChart"></canvas>
+                    </div>
+                    
+                    <div class="human-message">
+                        <i class="fas fa-info-circle"></i>
+                        <p>Nitrate and phosphate levels are stable. These nutrients come from agricultural runoff and sewage. While within acceptable limits, continued monitoring is essential to prevent algal blooms.</p>
+                    </div>
+                </div>
+                
+                <!-- Additional data cards for new indicators -->
+                <div class="data-cards">
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">CHLOROPHYLL-A</div>
+                            <div class="data-card-icon"><i class="fas fa-leaf" style="color: #27ae60;"></i></div>
+                        </div>
+                        <div class="data-card-value">8.2 μg/L</div>
+                        <div class="data-card-desc">Moderate algal activity</div>
+                        <div class="data-card-change negative">
+                            <i class="fas fa-arrow-up"></i> 1.1 μg/L higher than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">TOTAL SUSPENDED SOLIDS</div>
+                            <div class="data-card-icon"><i class="fas fa-cloud" style="color: #8e44ad;"></i></div>
+                        </div>
+                        <div class="data-card-value">42 mg/L</div>
+                        <div class="data-card-desc">Moderate turbidity</div>
+                        <div class="data-card-change positive">
+                            <i class="fas fa-arrow-down"></i> 3 mg/L lower than yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">CHEMICAL OXYGEN DEMAND</div>
+                            <div class="data-card-icon"><i class="fas fa-flask" style="color: #f39c12;"></i></div>
+                        </div>
+                        <div class="data-card-value">18 mg/L</div>
+                        <div class="data-card-desc">Acceptable level</div>
+                        <div class="data-card-change positive">
+                            <i class="fas fa-minus"></i> No change from yesterday
+                        </div>
+                    </div>
+                    
+                    <div class="data-card">
+                        <div class="data-card-header">
+                            <div class="data-card-title">CONDUCTIVITY</div>
+                            <div class="data-card-icon"><i class="fas fa-bolt" style="color: #16a085;"></i></div>
+                        </div>
+                        <div class="data-card-value">320 μS/cm</div>
+                        <div class="data-card-desc">Within normal range</div>
+                        <div class="data-card-change positive">
+                            <i class="fas fa-minus"></i> No change from yesterday
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Water Safety Section -->
+                <div class="safety-container">
+                    <div class="safety-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h2>Water Safety Assessment</h2>
+                    </div>
+                    
+                    <div class="safety-cards">
+                        <div class="safety-card human">
+                            <div class="safety-card-header">
+                                <i class="fas fa-user"></i>
+                                <h3>Human Safety</h3>
+                            </div>
+                            <div class="safety-status status-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>Moderate Risk</span>
+                            </div>
+                            <p>Current bacteria levels pose moderate health risks. Avoid swallowing water and limit direct contact.</p>
+                        </div>
+                        
+                        <div class="safety-card marine">
+                            <div class="safety-card-header">
+                                <i class="fas fa-fish"></i>
+                                <h3>Marine Life Safety</h3>
+                            </div>
+                            <div class="safety-status status-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>Moderate Risk</span>
+                            </div>
+                            <p>Oxygen levels are acceptable but nutrient pollution threatens ecosystem balance.</p>
+                        </div>
+                        
+                        <div class="safety-card overall">
+                            <div class="safety-card-header">
+                                <i class="fas fa-water"></i>
+                                <h3>Overall Water Quality</h3>
+                            </div>
+                            <div class="safety-status status-warning">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <span>Moderately Polluted</span>
+                            </div>
+                            <p>Water quality is improving but still requires significant restoration efforts.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="health-risks">
+                        <h3>Health Risks & Consequences</h3>
+                        
+                        <div class="risk-item">
+                            <div class="risk-icon">
+                                <i class="fas fa-bacteria"></i>
+                            </div>
+                            <div>
+                                <h4>High Bacterial Content</h4>
+                                <p>Can cause gastrointestinal illnesses, skin infections, ear infections, and eye irritations. Vulnerable populations may experience more severe symptoms.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="risk-item">
+                            <div class="risk-icon">
+                                <i class="fas fa-vial"></i>
+                            </div>
+                            <div>
+                                <h4>Chemical Contaminants</h4>
+                                <p>Heavy metals and industrial pollutants can accumulate in the body over time, leading to neurological disorders, organ damage, and increased cancer risk.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="risk-item">
+                            <div class="risk-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <div>
+                                <h4>Nutrient Pollution</h4>
+                                <p>Excess nutrients cause algal blooms that deplete oxygen, creating dead zones where aquatic life cannot survive. This disrupts the entire ecosystem.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Pollution Prevention Section -->
+                <div class="prevention-section">
+                    <div class="safety-header">
+                        <i class="fas fa-hands-helping"></i>
+                        <h2>Pollution Prevention & Solutions</h2>
+                    </div>
+                    
+                    <p>Here's how we can work together to reduce pollution and restore the health of River Ganga:</p>
+                    
+                    <div class="prevention-cards">
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-industry"></i>
+                            </div>
+                            <div>
+                                <h4>Industrial Regulation</h4>
+                                <p>Implement stricter wastewater treatment requirements for industries discharging into the river. Promote cleaner production technologies.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-shower"></i>
+                            </div>
+                            <div>
+                                <h4>Sewage Treatment</h4>
+                                <p>Expand sewage treatment infrastructure in riverside cities. Ensure proper functioning of existing treatment plants.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-tractor"></i>
+                            </div>
+                            <div>
+                                <h4>Agricultural Practices</h4>
+                                <p>Promote organic farming and reduce chemical fertilizer use. Create buffer zones along riverbanks to filter runoff.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div>
+                                <h4>Community Engagement</h4>
+                                <p>Educate communities about river conservation. Organize regular cleanup drives and promote responsible religious practices.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-binoculars"></i>
+                            </div>
+                            <div>
+                                <h4>Monitoring & Research</h4>
+                                <p>Expand water quality monitoring programs. Support research on pollution sources and effective remediation techniques.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="prevention-card">
+                            <div class="prevention-icon">
+                                <i class="fas fa-hand-holding-water"></i>
+                            </div>
+                            <div>
+                                <h4>Riverfront Development</h4>
+                                <p>Create ecological zones along riverbanks. Implement sustainable tourism practices that minimize environmental impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Ganga-Vani: Listening to the River, Protecting Our Future | An AI-Powered Water Quality Monitoring System</p>
+            <p>© 2025 National Mission for Clean Ganga. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Initialize chart
+        const ctx = document.getElementById('qualityChart').getContext('2d');
+        
+        // Sample data for the chart - now showing nutrients
+        const dates = ['Oct 1', 'Oct 2', 'Oct 3', 'Oct 4', 'Oct 5', 'Oct 6', 'Oct 7', 'Oct 8', 'Oct 9', 'Oct 10'];
+        const nitrateData = [0.9, 0.85, 0.95, 0.8, 0.75, 0.82, 0.78, 0.8, 0.79, 0.8];
+        const phosphateData = [0.18, 0.16, 0.17, 0.15, 0.14, 0.16, 0.15, 0.15, 0.14, 0.15];
+        
+        const qualityChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'Nitrates (NO₃)',
+                        data: nitrateData,
+                        borderColor: '#00a8cc',
+                        backgroundColor: 'rgba(0, 168, 204, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#00a8cc'
+                    },
+                    {
+                        label: 'Phosphates (PO₄)',
+                        data: phosphateData,
+                        borderColor: '#9b59b6',
+                        backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                        tension: 0.3,
+                        fill: true,
+                        borderWidth: 2,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#9b59b6'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        callbacks: {
+                            label: function(context) {
+                                let quality = '';
+                                const value = context.parsed.y;
+                                
+                                if (context.dataset.label === 'Nitrates (NO₃)') {
+                                    quality = value < 1 ? 'Good' : value < 2 ? 'Fair' : 'Poor';
+                                } else if (context.dataset.label === 'Phosphates (PO₄)') {
+                                    quality = value < 0.2 ? 'Good' : value < 0.4 ? 'Fair' : 'Poor';
+                                }
+                                
+                                return `${context.dataset.label}: ${value} mg/L (${quality})`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Concentration (mg/L)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Add interactivity to location and parameter selectors
+        document.querySelectorAll('.location-list li, .parameter-list li, .city-tab').forEach(item => {
+            item.addEventListener('click', function() {
+                if (this.classList.contains('city-tab')) {
+                    // Handle city tab selection
+                    document.querySelectorAll('.city-tab').forEach(tab => tab.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const city = this.getAttribute('data-city');
+                    filterLocationsByCity(city);
+                    return;
+                }
+                
+                // Remove active class from siblings
+                const siblings = Array.from(this.parentNode.children);
+                siblings.forEach(sibling => sibling.classList.remove('active'));
+                
+                // Add active class to clicked item
+                this.classList.add('active');
+                
+                // Update the welcome message based on selection
+                updateWelcomeMessage();
+                
+                // Update the chart based on parameter selection
+                updateChart();
+            });
+        });
+        
+        // Filter locations by city
+        function filterLocationsByCity(city) {
+            const locationItems = document.querySelectorAll('.location-list li');
+            
+            locationItems.forEach(item => {
+                if (city === 'all' || item.getAttribute('data-city') === city) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+        
+        // Search functionality
+        const searchInput = document.querySelector('.location-search input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const locationItems = document.querySelectorAll('.location-list li');
+            
+            locationItems.forEach(item => {
+                const locationName = item.querySelector('div > div:first-child').textContent.toLowerCase();
+                const locationDetails = item.querySelector('.location-details').textContent.toLowerCase();
+                
+                if (locationName.includes(searchTerm) || locationDetails.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+        
+        // Update welcome message based on selection
+        function updateWelcomeMessage() {
+            const locationElement = document.querySelector('.location-list li.active');
+            if (!locationElement) return;
+            
+            const location = locationElement.querySelector('div > div:first-child').textContent.trim();
+            const welcomeMessage = document.querySelector('.welcome-message p');
+            
+            const messages = {
+                "Har Ki Pauri": "The water quality at Har Ki Pauri remains good for ritual activities. The current levels are safe for ceremonial purposes with adequate dissolved oxygen.",
+                "Gauri Kund": "Gauri Kund shows stable water quality parameters. The location near Chandi Devi Temple benefits from regular cleaning activities.",
+                "Jajmau Ghat": "Jajmau Ghat shows improving trends in water quality. Recent efforts are making a difference, though some caution is still advised due to downstream industrial activity.",
+                "Bithoor Ghat": "Bithoor's historical ghat maintains moderate water quality. The cultural significance of this site drives conservation efforts.",
+                "Sangam Ghat": "The Sangam area continues to benefit from conservation initiatives. Water quality is moderate and slowly improving at this sacred confluence.",
+                "Daraganj Ghat": "Daraganj Ghat near Allahabad Fort shows stable parameters. The proximity to the fort means regular monitoring occurs here.",
+                "Assi Ghat": "While bacteria levels are slightly elevated today at Assi Ghat, overall water quality is better than this time last year due to intervention programs.",
+                "Dashashwamedh Ghat": "The main Ganga Aarti ghat shows good water quality for ritual purposes. Evening ceremonies continue with minimal restrictions.",
+                "Manikarnika Ghat": "Water quality at the primary cremation ghat requires ongoing monitoring. Recent improvements in waste management have shown positive effects.",
+                "Man Mandir Ghat": "The observatory ghat demonstrates stable water quality parameters. Historical structures here are being protected from water erosion.",
+                "Scindia Ghat": "The partially submerged temple area shows improving water quality. Conservation efforts focus on structural preservation and water quality.",
+                "Gandhi Ghat": "Patna's Gandhi Ghat shows positive trends. The dissolved oxygen levels are good for aquatic life here.",
+                "Babughat": "In Kolkata, Babughat's water quality is gradually improving. Continued efforts are needed for significant change at this ferry terminal.",
+                "Prinsep Ghat": "The colonial-era ghat maintains stable water quality. Architectural preservation goes hand-in-hand with environmental efforts here."
+            };
+            
+            welcomeMessage.textContent = messages[location] || "Here's today's water quality update for our beloved river. The current conditions are generally safe for activities like walking along the banks and sightseeing.";
+        }
+        
+        // Update chart based on parameter selection
+        function updateChart() {
+            const parameterElement = document.querySelector('.parameter-list li.active');
+            if (!parameterElement) return;
+            
+            const parameter = parameterElement.textContent.trim();
+            const chartTitle = document.querySelector('.chart-title');
+            
+            // Get selected location
+            const locationElement = document.querySelector('.location-list li.active');
+            const locationName = locationElement ? locationElement.querySelector('div > div:first-child').textContent.trim() : 'Har Ki Pauri';
+            
+            // Sample data for different parameters
+            const dataSets = {
+                "Oxygen Levels (DO)": {
+                    label: 'Dissolved Oxygen',
+                    data: [6.2, 6.4, 6.1, 6.5, 6.3, 6.7, 6.5, 6.8, 6.6, 6.8],
+                    color: '#0066cc',
+                    unit: 'mg/L',
+                    min: 5.5,
+                    max: 7.5
+                },
+                "Organic Pollution (BOD)": {
+                    label: 'Biochemical Oxygen Demand',
+                    data: [3.5, 3.2, 3.8, 3.1, 3.4, 3.0, 3.2, 3.2, 3.1, 3.2],
+                    color: '#ff4757',
+                    unit: 'mg/L',
+                    min: 2,
+                    max: 5
+                },
+                "Nitrates (NO₃)": {
+                    label: 'Nitrates',
+                    data: [0.9, 0.85, 0.95, 0.8, 0.75, 0.82, 0.78, 0.8, 0.79, 0.8],
+                    color: '#00a8cc',
+                    unit: 'mg/L',
+                    min: 0,
+                    max: 1.5
+                },
+                "Phosphates (PO₄)": {
+                    label: 'Phosphates',
+                    data: [0.18, 0.16, 0.17, 0.15, 0.14, 0.16, 0.15, 0.15, 0.14, 0.15],
+                    color: '#9b59b6',
+                    unit: 'mg/L',
+                    min: 0,
+                    max: 0.3
+                },
+                "Ammonia (NH₃)": {
+                    label: 'Ammonia',
+                    data: [0.35, 0.32, 0.38, 0.31, 0.29, 0.30, 0.28, 0.30, 0.29, 0.3],
+                    color: '#00ccbb',
+                    unit: 'mg/L',
+                    min: 0,
+                    max: 0.5
+                },
+                "Bacteria (Coliform)": {
+                    label: 'Fecal Coliform',
+                    data: [1100, 1250, 1300, 1150, 1200, 1180, 1220, 1200, 1190, 1200],
+                    color: '#ff9f43',
+                    unit: 'MPN/100mL',
+                    min: 800,
+                    max: 1500
+                },
+                "Chlorophyll-a": {
+                    label: 'Chlorophyll-a',
+                    data: [7.1, 7.5, 8.0, 7.8, 8.2, 8.5, 8.2, 8.1, 8.3, 8.2],
+                    color: '#27ae60',
+                    unit: 'μg/L',
+                    min: 5,
+                    max: 10
+                },
+                "Total Suspended Solids": {
+                    label: 'Total Suspended Solids',
+                    data: [45, 42, 48, 44, 42, 43, 41, 42, 40, 42],
+                    color: '#8e44ad',
+                    unit: 'mg/L',
+                    min: 30,
+                    max: 60
+                }
+            };
+            
+            // Update chart title
+            chartTitle.textContent = `${parameter} in ${locationName} - Last 10 Days`;
+            
+            // Update chart data if we have a dataset for this parameter
+            if (dataSets[parameter]) {
+                const dataset = dataSets[parameter];
+                
+                qualityChart.data.datasets = [{
+                    label: dataset.label,
+                    data: dataset.data,
+                    borderColor: dataset.color,
+                    backgroundColor: dataset.color + '20', // Add transparency
+                    tension: 0.3,
+                    fill: true,
+                    borderWidth: 2,
+                    pointRadius: 4,
+                    pointBackgroundColor: dataset.color
+                }];
+                
+                qualityChart.options.scales.y.min = dataset.min;
+                qualityChart.options.scales.y.max = dataset.max;
+                qualityChart.options.scales.y.title.text = `Concentration (${dataset.unit})`;
+                
+                qualityChart.update();
+                
+                // Update human message based on parameter
+                const humanMessage = document.querySelector('.human-message p');
+                const messages = {
+                    "Oxygen Levels (DO)": "Oxygen levels are improving! This is great news for fish and other river life. The increase is likely due to recent conservation efforts.",
+                    "Organic Pollution (BOD)": "Organic pollution shows a slight increase. This may be due to recent rainfall washing organic matter into the river. Monitoring will continue.",
+                    "Nitrates (NO₃)": "Nitrate levels remain within acceptable limits. These primarily come from agricultural runoff and are being managed through better farming practices.",
+                    "Phosphates (PO₄)": "Phosphate levels are stable. These nutrients come from detergents and agricultural runoff. While within limits, continued monitoring is essential.",
+                    "Ammonia (NH₃)": "Ammonia levels are decreasing. This is positive news as ammonia can be harmful to aquatic life at higher concentrations.",
+                    "Bacteria (Coliform)": "Bacteria levels remain elevated. We recommend avoiding direct contact with water until levels decrease following recent mitigation measures.",
+                    "Chlorophyll-a": "Chlorophyll-a levels indicate moderate algal activity. This can lead to reduced oxygen levels if algal blooms develop.",
+                    "Total Suspended Solids": "Suspended solids are within acceptable range. These particles affect water clarity and can carry adsorbed pollutants."
+                };
+                
+                humanMessage.textContent = messages[parameter] || "Parameter levels are within acceptable ranges. Continuous monitoring ensures early detection of any changes.";
+            }
+        }
+    </script>
+</body>
+</html>
